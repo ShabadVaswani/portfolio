@@ -35,11 +35,34 @@ team:
   <Column fillWidth gap="16">
     <Heading as="h2" variant="heading-strong-l">Engineering Decisions</Heading>
     <Text variant="body-default-m" onBackground="neutral-medium">
-      Managed Identity and role-based access connect the hosted application to Azure OpenAI, AI Search, and Cosmos DB without service API keys. Bicep describes the cloud resources and an Entra-authenticated App Service deployment. Conversation storage is separate from the retrieval index, while a credential-free local mode uses SQLite and explicitly labeled extractive responses to exercise the workflow.
+      The Azure deployment design uses Managed Identity and role-based access to connect to Azure OpenAI, AI Search, and Cosmos DB without service API keys. Bicep describes the cloud resources and an Entra-authenticated App Service deployment. Conversation storage is separate from the retrieval index, while a credential-free local mode uses SQLite and explicitly labeled extractive responses to exercise the workflow.
     </Text>
     <Text variant="body-default-m" onBackground="neutral-medium">
       Completed turns are saved atomically, while failed or cancelled streams leave conversation history intact. Backend and frontend tests cover these failure paths, with an API smoke test and GitHub Actions checks connecting ingestion, retrieval, citations, and regeneration.
     </Text>
+  </Column>
+
+  <Column fillWidth gap="16">
+    <Heading as="h2" variant="heading-strong-l">Try the Local Research Workflow</Heading>
+    <Text variant="body-default-m" onBackground="neutral-medium">
+      The local demo lets you explore document ingestion, streamed evidence, saved conversations, and the source inspector without cloud credentials. With .NET 10 and Node.js 22 or newer installed, clone the repository and run <code>./scripts/start.ps1</code> from its root in PowerShell. Open <code>http://localhost:5080</code> to begin.
+    </Text>
+    <ol style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+      <li>Upload <code>samples/retrieval-design.md</code> from the repository.</li>
+      <li>Ask: “Why combine keyword and vector search?”</li>
+      <li>Open a returned source passage to inspect the evidence, then regenerate the response to explore the conversation workflow.</li>
+    </ol>
+    <Text variant="body-default-m" onBackground="neutral-medium">
+      Demo mode retrieves text passages and returns extractive responses. Generative answers, hybrid search, and image understanding use the Azure integrations; those cloud paths are implemented but have not been verified against live Azure services.
+    </Text>
+    <Row wrap gap="12">
+      <Button href="https://github.com/ShabadVaswani/margin-rag#local-start" variant="secondary" prefixIcon="github" size="m">
+        Local Setup Guide
+      </Button>
+      <Button href="https://github.com/ShabadVaswani/margin-rag/blob/main/docs/verification.md" variant="secondary" prefixIcon="github" size="m">
+        Verification Record
+      </Button>
+    </Row>
   </Column>
 
   <Column fillWidth gap="16">
